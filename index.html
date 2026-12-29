@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="DISTROPHY OSIZE — independent resale archive">
+<title>DISTROPHY OSIZE — Archive</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+ --bg:#080808;--surface:#101010;--surface2:#151515;--line:#292929;
+ --ink:#f0f0ed;--muted:#777773;--soft:#b9b9b2;--white:#fff;
+ --safe:env(safe-area-inset-bottom,0px);--serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh;letter-spacing:-.025em}
+button,input,select,textarea{font:inherit}button{color:inherit;cursor:pointer}
+.app{width:min(100%,760px);margin:auto;padding:0 18px calc(88px + var(--safe))}
+.top{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.wordmark{display:flex;align-items:center;gap:11px}.sigil{width:29px;height:29px;border:1px solid #777;display:grid;place-items:center;font:italic 13px var(--serif);letter-spacing:-.1em}
+.brand{font-size:11px;font-weight:700;letter-spacing:.19em}.brand-sub{font-size:8px;color:var(--muted);letter-spacing:.2em;margin-top:4px}
+.top-right{display:flex;align-items:center;gap:13px}.edition{font:italic 11px var(--serif);color:var(--muted)}
+.icon-btn{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;background:transparent;display:grid;place-items:center}
+.hero{padding:33px 0 25px;position:relative;overflow:hidden}
+.hero-kicker{display:flex;justify-content:space-between;color:var(--muted);font-size:8px;letter-spacing:.22em;text-transform:uppercase}
+.hero-title{font-size:clamp(43px,12vw,76px);font-weight:500;line-height:.83;letter-spacing:-.095em;margin:28px 0 19px;max-width:560px}
+.hero-title em{font:italic .92em var(--serif);font-weight:400;letter-spacing:-.09em}
+.hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:12px}
+.hero-copy{font:italic 12px/1.5 var(--serif);color:var(--soft);max-width:230px}
+.hero-count{text-align:right;font-size:8px;letter-spacing:.14em;color:var(--muted);line-height:1.6}.hero-count strong{display:block;color:var(--ink);font:26px var(--serif);letter-spacing:-.06em}
+.notice{border:1px solid #333;padding:9px 11px;margin:0 0 18px;color:#a6a69f;font-size:9px;line-height:1.5;letter-spacing:.02em}
+.notice b{color:#eee;font-size:8px;letter-spacing:.18em;margin-right:8px}
+.search-wrap{display:flex;align-items:center;gap:10px;border-bottom:1px solid #555;padding:0 1px 10px}
+.search-wrap svg{color:#777;flex:none}.search-wrap input{width:100%;background:transparent;border:0;outline:0;color:var(--ink);font-size:12px}
+.search-wrap input::placeholder{color:#666}
+.filters{display:flex;gap:17px;overflow:auto;padding:15px 0 24px;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:20px}
+.filters::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:0;background:none;color:#777;padding:0 0 5px;font-size:9px;letter-spacing:.11em;text-transform:uppercase;position:relative}
+.chip.active{color:#fff}.chip.active:after{content:"";height:1px;background:#fff;position:absolute;bottom:0;left:0;right:0}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 14px}
+.section-title{font:italic 20px var(--serif);letter-spacing:-.04em}.section-meta{font-size:8px;color:var(--muted);letter-spacing:.16em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+.card{min-width:0}.photo{position:relative;aspect-ratio:.76;background:#141414;overflow:hidden;cursor:pointer}
+.photo:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.07);pointer-events:none}
+.photo-art{height:100%;width:100%;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#292929 0,#171717 45%,#0d0d0d 100%)}
+.photo-art:before{content:"";position:absolute;width:130%;height:1px;background:#555;transform:rotate(-34deg);opacity:.28}
+.photo-art:after{content:"";position:absolute;width:1px;height:130%;background:#555;transform:rotate(22deg);opacity:.18}
+.art-shape{position:relative;width:49%;height:70%;background:linear-gradient(125deg,#4a4a47,#1b1b1a 56%,#393936);border:1px solid #555;box-shadow:18px 22px 40px #0008;transform:rotate(-5deg)}
+.photo-art.trouser .art-shape{width:49%;height:82%;clip-path:polygon(10% 0,90% 0,83% 100%,56% 100%,50% 42%,43% 100%,15% 100%);background:linear-gradient(90deg,#202020,#4a4a48 48%,#171717)}
+.photo-art.tee .art-shape{width:68%;height:61%;clip-path:polygon(28% 0,42% 0,50% 10%,58% 0,72% 0,100% 24%,82% 43%,72% 33%,77% 100%,23% 100%,28% 33%,18% 43%,0 24%)}
+.photo-art.bag .art-shape{height:45%;width:61%;border-radius:2px;background:linear-gradient(120deg,#4a4945,#171717)}
+.photo-art.bag .art-shape:before{content:"";position:absolute;left:25%;right:25%;top:-31%;height:40%;border:1px solid #777;border-bottom:0;border-radius:40px 40px 0 0}
+.photo-art.shoe .art-shape{width:72%;height:28%;border-radius:55% 18% 12% 25%;transform:rotate(-12deg);clip-path:polygon(0 42%,22% 25%,55% 12%,76% 32%,100% 55%,96% 88%,10% 100%)}
+.photo-art .art-word{position:absolute;bottom:12px;left:11px;font:italic 9px var(--serif);color:#aaa;letter-spacing:.14em;z-index:1}
+.photo-no{position:absolute;top:10px;left:10px;z-index:2;font:italic 10px var(--serif);color:#ddd}
+.status{position:absolute;bottom:10px;right:10px;z-index:2;font-size:7px;letter-spacing:.16em;color:#eee;background:#080808d9;padding:6px 7px;text-transform:uppercase}
+.status.reserved{color:#aaa;border:1px solid #777}.status.sold{color:#777;border:1px solid #444}
+.favorite{position:absolute;right:8px;top:8px;z-index:3;border:0;background:#080808b8;width:29px;height:29px;border-radius:50%;display:grid;place-items:center}
+.favorite.on{color:#fff}.favorite svg{width:14px;height:14px}
+.info{padding-top:10px;cursor:pointer}.product-brand{font-size:8px;letter-spacing:.2em;color:#888;text-transform:uppercase}
+.product-name{font:italic 15px/1.15 var(--serif);margin:5px 0 8px;min-height:34px}
+.product-bottom{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
+.price{font-size:11px;letter-spacing:.02em}.size{font-size:8px;color:#777;letter-spacing:.08em}
+.empty{grid-column:1/-1;padding:45px 15px;text-align:center;border:1px solid var(--line);font:italic 14px var(--serif);color:#888}
+.bottomnav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#080808ed;border-top:1px solid var(--line);backdrop-filter:blur(18px);padding:10px 18px calc(9px + var(--safe))}
+.nav-inner{max-width:724px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.nav-btn{border:0;background:none;color:#666;display:flex;align-items:center;justify-content:center;gap:7px;padding:6px;font-size:8px;letter-spacing:.14em;text-transform:uppercase}
+.nav-btn.active{color:#fff}.nav-btn svg{width:15px;height:15px}
+.overlay{display:none;position:fixed;inset:0;z-index:10;background:#000b;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}.sheet{width:100%;max-width:760px;max-height:93vh;overflow:auto;background:#0e0e0e;border-top:1px solid #555;padding:15px 18px calc(22px + var(--safe));animation:rise .2s ease-out}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.sheet-kicker{font-size:8px;color:#777;letter-spacing:.2em}.close{width:30px;height:30px;border:1px solid #444;border-radius:50%;background:none}
+.detail-photo{aspect-ratio:1.08;max-height:390px;background:#151515;margin-bottom:17px;overflow:hidden;display:grid;place-items:center}
+.detail-photo .art-shape{height:72%;width:42%}
+.detail-brand{font-size:8px;color:#888;letter-spacing:.2em}.detail-title{font:italic 32px/.98 var(--serif);letter-spacing:-.06em;margin:8px 0}
+.detail-price{font-size:16px;margin:12px 0 18px}
+.detail-row{display:flex;justify-content:space-between;border-top:1px solid #292929;padding:11px 0;font-size:10px}.detail-row span:first-child{color:#777}
+.detail-desc{font:italic 12px/1.55 var(--serif);color:#aaa;margin:13px 0 20px}
+.primary{width:100%;padding:14px;border:1px solid #eee;background:#eee;color:#080808;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+.primary:disabled{opacity:.35}
+.admin-wrap{padding:5px 0}.admin-note{font:italic 12px/1.5 var(--serif);color:#999;border-bottom:1px solid #333;padding:0 0 13px;margin-bottom:17px}
+.admin-form{display:grid;gap:11px}.field{display:grid;gap:6px}.field label{font-size:8px;color:#888;letter-spacing:.16em;text-transform:uppercase}
+.field input,.field select,.field textarea{width:100%;background:#090909;border:1px solid #333;color:#eee;padding:11px;font-size:11px;outline:none;border-radius:0}
+.field textarea{min-height:65px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.admin-list{display:grid;gap:7px;margin-top:15px}.admin-item{border-top:1px solid #333;padding:11px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px}
+.admin-item small{display:block;color:#777;margin-top:4px}.admin-actions{display:flex;gap:5px}
+.mini-action{background:none;border:1px solid #444;color:#bbb;padding:7px 8px;font-size:8px;letter-spacing:.08em}.danger{color:#999}
+.footer{text-align:center;padding:35px 0 12px;color:#555;font-size:8px;letter-spacing:.22em}
+@keyframes rise{from{transform:translateY(25px);opacity:.5}to{transform:none;opacity:1}}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 16px}.app{padding-left:24px;padding-right:24px}.hero{padding-top:48px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top">
+ <div class="wordmark"><div class="sigil">D/O</div><div><div class="brand">DISTROPHY OSIZE</div><div class="brand-sub">INDEPENDENT RESALE ARCHIVE</div></div></div>
+ <div class="top-right"><span class="edition">VOL. 01 — 2026</span><button class="icon-btn" id="adminOpen" aria-label="Admin">＋</button></div>
+</header>
+<section class="hero">
+ <div class="hero-kicker"><span>CURATED SECOND HAND</span><span>EST. MMXXVI</span></div>
+ <h1 class="hero-title">Objects<br>of <em>desire.</em></h1>
+ <div class="hero-bottom"><div class="hero-copy">An ongoing selection of garments, forms and objects.</div><div class="hero-count"><strong id="itemCount">04</strong>AVAILABLE / ARCHIVE</div></div>
+</section>
+<div class="notice"><b>NOTE / 001</b> DEMO ITEMS ARE PLACEHOLDERS. REAL PRODUCTS WILL BE ADDED TO THE ARCHIVE.</div>
+<label class="search-wrap">
+ <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+ <input id="search" type="search" placeholder="Search designer, object, size..." autocomplete="off">
+</label>
+<nav class="filters" id="filters">
+ <button class="chip active" data-cat="Все">All objects</button><button class="chip" data-cat="Верх">Clothing</button><button class="chip" data-cat="Низ">Bottoms</button><button class="chip" data-cat="Обувь">Footwear</button><button class="chip" data-cat="Аксессуары">Objects</button>
+</nav>
+<div class="section-head"><div class="section-title" id="sectionTitle">Latest objects</div><div class="section-meta" id="sectionMeta">01 — 04</div></div>
+<section class="grid" id="catalog"></section>
+<footer class="footer">DISTROPHY OSIZE — ARCHIVE IN PROGRESS</footer>
+</main>
+<nav class="bottomnav"><div class="nav-inner">
+ <button class="nav-btn active" data-view="catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Archive</button>
+ <button class="nav-btn" data-view="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>Saved</button>
+ <button class="nav-btn" id="channelBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3h7v7M21 3 10 14"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Channel</button>
+</div></nav>
+
+<div class="overlay" id="detailOverlay"><section class="sheet">
+ <div class="sheet-head"><span class="sheet-kicker">OBJECT DETAILS / <span id="detailNo"></span></span><button class="close" data-close="detailOverlay">×</button></div>
+ <div class="detail-photo" id="detailPhoto"></div><div class="detail-brand" id="detailBrand"></div><h2 class="detail-title" id="detailTitle"></h2><div class="detail-price" id="detailPrice"></div>
+ <div class="detail-row"><span>Size</span><span id="detailSize"></span></div><div class="detail-row"><span>Condition</span><span id="detailCondition"></span></div><div class="detail-row"><span>Availability</span><span id="detailStatus"></span></div>
+ <p class="detail-desc" id="detailDesc"></p><button class="primary" id="orderBtn">ENQUIRE ABOUT OBJECT</button>
+</section></div>
+
+<div class="overlay" id="adminOverlay"><section class="sheet">
+ <div class="sheet-head"><span class="sheet-kicker">ARCHIVE MANAGEMENT / PRIVATE</span><button class="close" data-close="adminOverlay">×</button></div>
+ <div class="admin-wrap"><p class="admin-note">Local preview management. Changes are saved in this browser only until a shared database is connected.</p>
+ <form class="admin-form" id="productForm">
+ <input type="hidden" id="editId">
+ <div class="field"><label for="pName">Object name</label><input id="pName" required placeholder="Garment / object name"></div>
+ <div class="field"><label for="pBrand">Designer / label</label><input id="pBrand" required placeholder="Brand"></div>
+ <div class="form-grid"><div class="field"><label for="pCategory">Category</label><select id="pCategory"><option value="Верх">Clothing</option><option value="Низ">Bottoms</option><option value="Обувь">Footwear</option><option value="Аксессуары">Objects</option></select></div><div class="field"><label for="pPrice">Price, ₽</label><input id="pPrice" type="number" min="0" required placeholder="25000"></div></div>
+ <div class="form-grid"><div class="field"><label for="pSize">Size</label><input id="pSize" placeholder="3 / L / One size"></div><div class="field"><label for="pStatus">Availability</label><select id="pStatus"><option>В наличии</option><option>Бронь</option><option>Продано</option></select></div></div>
+ <div class="field"><label for="pCondition">Condition</label><input id="pCondition" placeholder="Excellent"></div>
+ <div class="field"><label for="pPhoto">Photo URL</label><input id="pPhoto" type="url" placeholder="https://..."></div>
+ <div class="field"><label for="pDesc">Description / measurements</label><textarea id="pDesc" placeholder="Condition, measurements, details..."></textarea></div>
+ <button class="primary" type="submit" id="saveProduct">SAVE OBJECT</button><button type="button" class="mini-action" id="resetForm">CLEAR FORM</button>
+ </form>
+ <div class="section-head" style="margin-top:25px"><div class="section-title">Inventory</div><div class="section-meta" id="adminCount"></div></div><div class="admin-list" id="adminList"></div>
+ </div>
+</section></div>
+<script>
+const DEMO=[
+{id:'001',name:'Distressed leather jacket',brand:'ARCHIVE STUDY',category:'Верх',price:28500,size:'M',condition:'Хорошее',status:'В наличии',desc:'Демонстрационная карточка. Здесь будет описание изделия, состояние и точные замеры.',art:'jacket'},
+{id:'002',name:'Wide-leg denim',brand:'DENIM ARCHIVE',category:'Низ',price:16500,size:'W34',condition:'Отличное',status:'В наличии',desc:'Демонстрационная карточка. Добавь фактические замеры талии, длины и ширины низа.',art:'trouser'},
+{id:'003',name:'Graphic long sleeve',brand:'UNDERGROUND',category:'Верх',price:9200,size:'L',condition:'Хорошее',status:'Бронь',desc:'Демонстрационная карточка. Укажи дефекты или особенности вещи, если они есть.',art:'tee'},
+{id:'004',name:'Leather shoulder bag',brand:'OBJECTS',category:'Аксессуары',price:11800,size:'One size',condition:'Отличное',status:'Продано',desc:'Демонстрационная карточка. Можно добавить материал, габариты и комплектность.',art:'bag'}
+];
+const KEY='distrophy-osize-items-v2',FAV='distrophy-osize-favs-v2';
+let items=loadItems(),favorites=JSON.parse(localStorage.getItem(FAV)||'[]'),category='Все',view='catalog',current=null;
+function loadItems(){try{const x=localStorage.getItem(KEY);return x?JSON.parse(x):DEMO.map(p=>({...p}));}catch(e){return DEMO.map(p=>({...p}));}}
+function save(){localStorage.setItem(KEY,JSON.stringify(items));localStorage.setItem(FAV,JSON.stringify(favorites));}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function money(v){return Number(v||0).toLocaleString('ru-RU')+' ₽';}
+function art(p){return p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover">`:`<div class="photo-art ${esc(p.art||'jacket')}"><div class="art-shape"></div><div class="art-word">DISTROPHY / OBJECT ${esc(p.id)}</div></div>`;}
+function visible(){const q=$('search').value.trim().toLowerCase();return items.filter(p=>(category==='Все'||p.category===category)&&(view!=='favorites'||favorites.includes(p.id))&&(!q||[p.name,p.brand,p.size,p.category].join(' ').toLowerCase().includes(q)));}
+function render(){
+ const shown=visible();
+ $('catalog').innerHTML=shown.length?shown.map(p=>`<article class="card"><div class="photo" data-open="${esc(p.id)}">${art(p)}<div class="photo-no">№ ${esc(p.id)}</div><span class="status ${p.status==='Бронь'?'reserved':p.status==='Продано'?'sold':''}">${esc(p.status)}</span><button class="favorite ${favorites.includes(p.id)?'on':''}" data-fav="${esc(p.id)}" aria-label="Save"><svg viewBox="0 0 24 24" fill="${favorites.includes(p.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.5"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg></button></div><div class="info" data-open="${esc(p.id)}"><div class="product-brand">${esc(p.brand)}</div><div class="product-name">${esc(p.name)}</div><div class="product-bottom"><span class="price">${money(p.price)}</span><span class="size">${esc(p.size||'—')}</span></div></div></article>`).join(''):`<div class="empty">${view==='favorites'?'No saved objects yet.':'No objects found.'}</div>`;
+ $('itemCount').textContent=String(items.length).padStart(2,'0');$('sectionTitle').textContent=view==='favorites'?'Saved objects':'Latest objects';$('sectionMeta').textContent=`${String(shown.length).padStart(2,'0')} OBJECTS`; $('adminCount').textContent=items.length+' OBJECTS';renderAdmin();
+}
+function openDetail(id){const p=items.find(x=>x.id===id);if(!p)return;current=p;$('detailNo').textContent=p.id;$('detailPhoto').innerHTML=art(p);$('detailBrand').textContent=p.brand;$('detailTitle').textContent=p.name;$('detailPrice').textContent=money(p.price);$('detailSize').textContent=p.size||'—';$('detailCondition').textContent=p.condition||'—';$('detailStatus').textContent=p.status;$('detailDesc').textContent=p.desc||'Description coming soon.';$('orderBtn').disabled=p.status==='Продано';$('orderBtn').textContent=p.status==='Продано'?'SOLD':'ENQUIRE ABOUT OBJECT';$('detailOverlay').classList.add('show');}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();render();}
+function renderAdmin(){$('adminList').innerHTML=items.map(p=>`<div class="admin-item"><div><b>${esc(p.name)}</b><small>${esc(p.brand)} · ${money(p.price)} · ${esc(p.status)}</small></div><div class="admin-actions"><button class="mini-action" data-edit="${esc(p.id)}">EDIT</button><button class="mini-action danger" data-del="${esc(p.id)}">×</button></div></div>`).join('')||'<div class="empty">Archive is empty.</div>';}
+function clearForm(){$('productForm').reset();$('editId').value='';$('saveProduct').textContent='SAVE OBJECT';}
+function editProduct(id){const p=items.find(x=>x.id===id);if(!p)return;$('editId').value=p.id;$('pName').value=p.name;$('pBrand').value=p.brand;$('pCategory').value=p.category;$('pPrice').value=p.price;$('pSize').value=p.size||'';$('pStatus').value=p.status;$('pCondition').value=p.condition||'';$('pPhoto').value=p.photo||'';$('pDesc').value=p.desc||'';$('saveProduct').textContent='UPDATE OBJECT';$('productForm').scrollIntoView({behavior:'smooth'});}
+function setView(next){view=next;document.querySelectorAll('.nav-btn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));render();}
+document.addEventListener('click',e=>{
+ const fav=e.target.closest('[data-fav]');if(fav){e.stopPropagation();toggleFav(fav.dataset.fav);return;}
+ const op=e.target.closest('[data-open]');if(op){openDetail(op.dataset.open);return;}
+ const cl=e.target.closest('[data-close]');if(cl){$(cl.dataset.close).classList.remove('show');return;}
+ const ed=e.target.closest('[data-edit]');if(ed){editProduct(ed.dataset.edit);return;}
+ const de=e.target.closest('[data-del]');if(de){items=items.filter(x=>x.id!==de.dataset.del);favorites=favorites.filter(x=>x!==de.dataset.del);save();render();return;}
+});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));render();});
+$('search').addEventListener('input',render);
+document.querySelectorAll('.nav-btn[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('channelBtn').addEventListener('click',()=>{const u='https://t.me/distrophyOsize';if(window.Telegram?.WebApp?.openTelegramLink)Telegram.WebApp.openTelegramLink(u);else window.open(u,'_blank');});
+$('adminOpen').addEventListener('click',()=>$('adminOverlay').classList.add('show'));
+$('resetForm').addEventListener('click',clearForm);
+$('productForm').addEventListener('submit',e=>{e.preventDefault();const old=$('editId').value,p={id:old||String(Date.now()).slice(-6),name:$('pName').value.trim(),brand:$('pBrand').value.trim(),category:$('pCategory').value,price:Number($('pPrice').value),size:$('pSize').value.trim(),status:$('pStatus').value,condition:$('pCondition').value.trim(),photo:$('pPhoto').value.trim(),desc:$('pDesc').value.trim(),art:'jacket'};items=old?items.map(x=>x.id===old?{...x,...p}:x):[p,...items];save();clearForm();render();});
+$('orderBtn').addEventListener('click',()=>{if(!current||current.status==='Продано')return;const u='https://t.me/distrophyOsize';if(window.Telegram?.WebApp?.openTelegramLink)Telegram.WebApp.openTelegramLink(u);else window.open(u,'_blank');});
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show')}));
+if(window.Telegram?.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();try{Telegram.WebApp.setHeaderColor('#080808');Telegram.WebApp.setBackgroundColor('#080808');}catch(e){}}
+render();
+</script>
+</body></html>
